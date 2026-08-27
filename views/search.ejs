@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+</head>
+
+<body>
+  <h1><%= title %></h1>
+
+  <% if (users.length === 0) { %>
+
+    <p>No users found.</p>
+
+  <% } else { %>
+
+    <ul>
+      <% users.forEach(user => { %>
+        <li>
+          <strong>
+            <%= user.firstName %> <%= user.lastName %>
+          </strong>
+
+          <br>
+
+          Email: <%= user.email %>
+
+          <% if (user.age) { %>
+            <br>
+            Age: <%= user.age %>
+          <% } %>
+
+          <% if (user.bio) { %>
+            <br>
+            Bio: <%= user.bio %>
+          <% } %>
+        </li>
+      <% }); %>
+    </ul>
+
+  <% } %>
+
+  <a href="/">Back to users</a>
+</body>
+</html>
